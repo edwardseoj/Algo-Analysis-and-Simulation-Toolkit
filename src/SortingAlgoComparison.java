@@ -1,0 +1,136 @@
+import utility.InputValidation;
+import utility.Stopwatch;
+
+import java.util.Arrays;
+import java.util.Random;
+import java.util.Scanner;
+
+public class SortingAlgoComparison {
+    Scanner sc = new Scanner(System.in);
+
+    void selectSortingAlgo (){
+        String choice = null;
+        boolean isValid = false;
+
+        do{
+            System.out.println("Select a sorting algorithm to compare:");
+            System.out.println("1. Quick Sort");
+            System.out.println("2. Merge Sort");
+            System.out.println("3. Radix Sort");
+            System.out.println("Enter your choice (1-3): ");
+
+            isValid = InputValidation.numberInputValidation(choice = sc.nextLine());
+            if( isValid && (Integer.parseInt(choice) < 1 || Integer.parseInt(choice) > 3)){
+                System.out.println("Invalid choice. Please select a valid sorting algorithm.");
+                isValid = false;
+            }
+        }while(!isValid);
+        System.out.println();
+
+        // assume random values for now
+        switch (Integer.parseInt(choice)){
+            case 1:
+                // create rand array
+                System.out.println("You have selected Quick Sort");
+                int[] quickSortArray = populateRandArray();
+                System.out.println("Unsorted Array: " + Arrays.toString(quickSortArray));
+
+                // start process with timer
+                Stopwatch sw = new Stopwatch();
+                sw.startStopwatch();
+                quickSort(quickSortArray, 0, quickSortArray.length - 1);
+                sw.stopStopwatch();
+
+                // print results
+                System.out.println("Sorted Array: " + Arrays.toString(quickSortArray));
+                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
+                break;
+            case 2:
+                mergeSort();
+                break;
+            case 3:
+                radixSort();
+                break;
+            default:
+                System.out.println("Invalid choice. Please select a valid sorting algorithm.");
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    private void quickSort (int[] quickSortArray, int startIndex, int endIndex){
+        // base case
+        if (endIndex <= startIndex)
+            return;
+
+        int pivot = partition(quickSortArray, startIndex, endIndex);
+        // recursion case
+        quickSort(quickSortArray, startIndex, pivot - 1); // left partition
+        quickSort(quickSortArray, pivot + 1, endIndex); // right partition
+    }
+
+    private int partition(int[] quickSortArray, int startIndex, int endIndex){
+        int pivotValue = quickSortArray[endIndex]; // set at end to make sure to achieve avg time complexity
+        int i = startIndex - 1;
+
+        for(int j = startIndex; j <= endIndex; j++){
+            if(quickSortArray[j] < pivotValue){
+                i++;
+                int temp = quickSortArray[i];
+                quickSortArray[i] = quickSortArray[j];
+                quickSortArray[j] = temp;
+            }
+        }
+
+        i++;
+        int temp = quickSortArray[i];
+        quickSortArray[i] = quickSortArray[endIndex];
+        quickSortArray[endIndex] = temp;
+
+        System.out.println("Process: " + Arrays.toString(quickSortArray));
+        return i;
+    }
+
+    void mergeSort(){
+        System.out.println("You have selected Merge Sort");
+    }
+
+    void radixSort(){
+        System.out.println("You have selected Radix Sort");
+    }
+
+    int inputDatasetSize(){
+        String datasetSize = null;
+        System.out.print("Enter datasetSize: ");
+        boolean isValid = InputValidation.numberInputValidation(datasetSize = sc.nextLine());
+
+        if(isValid)
+            return Integer.parseInt(datasetSize);
+
+        return 0;
+    }
+
+    int[] populateRandArray(){
+        int datasetSize = inputDatasetSize();
+
+        // populate array
+        Random rand = new Random();
+        int minBound = 1; // feel free to change value
+        int maxBound = datasetSize*2; // feel free to change value
+        return rand.ints(minBound, maxBound).distinct().limit(datasetSize).toArray();
+    }
+
+}
