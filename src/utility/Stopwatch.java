@@ -15,6 +15,7 @@ public class Stopwatch {
             elapsedTime += System.nanoTime() - startTime;
             running = false;
         }
+        startTime = 0;
     }
 
     public long getElapsedTimeMillis() {

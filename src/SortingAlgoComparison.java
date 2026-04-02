@@ -8,6 +8,7 @@ import java.util.Scanner;
 
 public class SortingAlgoComparison {
     Scanner sc = new Scanner(System.in);
+    Stopwatch sw = new Stopwatch();
 
     void selectSortingAlgo (){
         String choice = null;
@@ -29,6 +30,7 @@ public class SortingAlgoComparison {
         System.out.println();
 
         // assume random values for now
+        // testing first, then I'll polish it alter
         switch (Integer.parseInt(choice)){
             case 1:
                 // create rand array
@@ -37,7 +39,6 @@ public class SortingAlgoComparison {
                 System.out.println("Unsorted Array: " + Arrays.toString(quickSortArray));
 
                 // start process with timer
-                Stopwatch sw = new Stopwatch();
                 sw.startStopwatch();
                 quickSort(quickSortArray, 0, quickSortArray.length - 1);
                 sw.stopStopwatch();
@@ -50,7 +51,15 @@ public class SortingAlgoComparison {
                 System.out.println("You have selected Merge Sort");
                 int[] mergeSortArray = populateRandArray();
                 System.out.println("Unsorted Array: " + Arrays.toString(mergeSortArray));
-                mergeSort();
+
+                // start process with timer
+                sw.startStopwatch();
+                mergeSort(mergeSortArray);
+                sw.stopStopwatch();
+
+                // print results
+                System.out.println("Sorted Array: " + Arrays.toString(mergeSortArray));
+                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
                 break;
             case 3:
                 radixSort();
@@ -153,7 +162,34 @@ public class SortingAlgoComparison {
         merge(array, leftArray, rightArray);
     }
     void merge(int[] ogArray, int[] leftArray, int[] rightArray){
-        
+        int leftSize = ogArray.length / 2;
+        int rightSize = ogArray.length - leftSize;
+        int i = 0, li = 0, ri = 0;
+
+        // process
+        while (li < leftSize && ri < rightSize){
+            if(leftArray[li] < rightArray[ri]){
+                ogArray[i] =  leftArray[li];
+                i++;
+                li++;
+            }else{
+                ogArray[i] = rightArray[ri];
+                i++;
+                ri++;
+            }
+        }
+
+        // in case of leftover elements (uncheckable since can't compare)
+        while(li < leftSize){
+            ogArray[i] =  leftArray[li];
+            i++;
+            li++;
+        }
+        while(ri < rightSize){
+            ogArray[i] = rightArray[ri];
+            i++;
+            ri++;
+        }
     }
 
 
