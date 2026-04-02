@@ -18,7 +18,7 @@ public class SortingAlgoComparison {
             System.out.println("Select a sorting algorithm to compare:");
             System.out.println("1. Quick Sort");
             System.out.println("2. Merge Sort");
-            System.out.println("3. Radix Sort");
+            System.out.println("3. Bubble Sort");
             System.out.println("Enter your choice (1-3): ");
 
             isValid = InputValidation.numberInputValidation(choice = sc.nextLine());
@@ -62,7 +62,16 @@ public class SortingAlgoComparison {
                 System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
                 break;
             case 3:
-                radixSort();
+                System.out.println("You have selected Bubble Sort");
+                int[] bubbleSortArray= populateRandArray();
+                System.out.println("Unsorted Array: " + Arrays.toString(bubbleSortArray));
+
+                sw.startStopwatch();
+                bubbleSort(bubbleSortArray);
+                sw.stopStopwatch();
+
+                System.out.println("Sorted Array: " + Arrays.toString(bubbleSortArray));
+                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
                 break;
             default:
                 System.out.println("Invalid choice. Please select a valid sorting algorithm.");
@@ -200,8 +209,20 @@ public class SortingAlgoComparison {
 
 
 
-    void radixSort(){
-        System.out.println("You have selected Radix Sort");
+    void bubbleSort(int[] bubbleSortArray){
+        int length = bubbleSortArray.length;
+        int sortedLength = length;
+
+        for(int i = 0; i < length; i++){
+            for(int j = 1; j < sortedLength; j++){
+                if(bubbleSortArray[j] < bubbleSortArray[j-1]){
+                    int temp = bubbleSortArray[j - 1];
+                    bubbleSortArray[j - 1] = bubbleSortArray [j];
+                    bubbleSortArray[j] = temp;
+                }
+            }
+            sortedLength--;
+        }
     }
 
     int inputDatasetSize(){
