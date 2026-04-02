@@ -1,6 +1,7 @@
 import utility.InputValidation;
 import utility.Stopwatch;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
@@ -46,6 +47,9 @@ public class SortingAlgoComparison {
                 System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
                 break;
             case 2:
+                System.out.println("You have selected Merge Sort");
+                int[] mergeSortArray = populateRandArray();
+                System.out.println("Unsorted Array: " + Arrays.toString(mergeSortArray));
                 mergeSort();
                 break;
             case 3:
@@ -86,6 +90,7 @@ public class SortingAlgoComparison {
         int pivotValue = quickSortArray[endIndex]; // set at end to make sure to achieve avg time complexity
         int i = startIndex - 1;
 
+        // swap logic
         for(int j = startIndex; j <= endIndex; j++){
             if(quickSortArray[j] < pivotValue){
                 i++;
@@ -95,18 +100,69 @@ public class SortingAlgoComparison {
             }
         }
 
+        // put pivot value in correct position
         i++;
         int temp = quickSortArray[i];
         quickSortArray[i] = quickSortArray[endIndex];
         quickSortArray[endIndex] = temp;
 
-        System.out.println("Process: " + Arrays.toString(quickSortArray));
+        // System.out.println("Process: " + Arrays.toString(quickSortArray));
         return i;
     }
 
-    void mergeSort(){
-        System.out.println("You have selected Merge Sort");
+
+
+
+
+
+
+
+
+
+
+
+
+
+    void mergeSort(int[] array){
+        int length = array.length;
+
+        // base case
+        if(length <= 1)
+            return;
+
+        // create subArrays
+        int middleIndex = length / 2;
+        int[] leftArray = new int[middleIndex];
+        int[] rightArray = new int[length - middleIndex];
+
+        // copy values from original array to subarray
+        int i = 0;
+        int j = 0;
+        for(i = 0; i < length; i++){
+            if(i < middleIndex)
+                leftArray[i] = array[i];
+            else{
+                rightArray[j] = array[i];
+                j++;
+            }
+        }
+
+        // recursion case
+        mergeSort(leftArray);
+        mergeSort(rightArray);
+        merge(array, leftArray, rightArray);
     }
+    void merge(int[] ogArray, int[] leftArray, int[] rightArray){
+        
+    }
+
+
+
+
+
+
+
+
 
     void radixSort(){
         System.out.println("You have selected Radix Sort");
