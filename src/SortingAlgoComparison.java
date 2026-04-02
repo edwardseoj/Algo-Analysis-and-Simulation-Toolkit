@@ -15,70 +15,126 @@ public class SortingAlgoComparison {
         boolean isValid = false;
 
         do{
-            System.out.println("Select a sorting algorithm to compare:");
-            System.out.println("1. Quick Sort");
-            System.out.println("2. Merge Sort");
-            System.out.println("3. Bubble Sort");
-            System.out.println("Enter your choice (1-3): ");
+            System.out.println("You have picked sorting algorithm");
+            System.out.println("Select whether arrays are: ");
+            System.out.println("1. User Input");
+            System.out.println("2. Randomized");
+            System.out.println("Enter your choice (1-2): ");
 
             isValid = InputValidation.numberInputValidation(choice = sc.nextLine());
-            if( isValid && (Integer.parseInt(choice) < 1 || Integer.parseInt(choice) > 3)){
-                System.out.println("Invalid choice. Please select a valid sorting algorithm.");
+            if( isValid && (Integer.parseInt(choice) < 1 || Integer.parseInt(choice) > 2)){
+                System.out.println("Invalid choice. Please select a valid choice.");
                 isValid = false;
             }
         }while(!isValid);
         System.out.println();
 
-        // assume random values for now
-        // testing first, then I'll polish it alter
+        int datasetSize = inputDatasetSize();
+
         switch (Integer.parseInt(choice)){
             case 1:
-                // create rand array
-                System.out.println("You have selected Quick Sort");
-                int[] quickSortArray = populateRandArray();
-                System.out.println("Unsorted Array: " + Arrays.toString(quickSortArray));
-
-                // start process with timer
-                sw.startStopwatch();
-                quickSort(quickSortArray, 0, quickSortArray.length - 1);
-                sw.stopStopwatch();
-
-                // print results
-                System.out.println("Sorted Array: " + Arrays.toString(quickSortArray));
-                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
+                int[] arrayManual = new int[datasetSize];
+                for(int i = 0; i < datasetSize; i++){
+                    System.out.print("Enter element at index " + i + ": ");
+                    arrayManual[i] = sc.nextInt();
+                }
+                processSortingAlgorithms(arrayManual, sw);
                 break;
+
             case 2:
-                System.out.println("You have selected Merge Sort");
-                int[] mergeSortArray = populateRandArray();
-                System.out.println("Unsorted Array: " + Arrays.toString(mergeSortArray));
-
-                // start process with timer
-                sw.startStopwatch();
-                mergeSort(mergeSortArray);
-                sw.stopStopwatch();
-
-                // print results
-                System.out.println("Sorted Array: " + Arrays.toString(mergeSortArray));
-                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
+                int[] arrayRand = populateRandArray(datasetSize);
+                processSortingAlgorithms(arrayRand, sw);
                 break;
-            case 3:
-                System.out.println("You have selected Bubble Sort");
-                int[] bubbleSortArray= populateRandArray();
-                System.out.println("Unsorted Array: " + Arrays.toString(bubbleSortArray));
 
-                sw.startStopwatch();
-                bubbleSort(bubbleSortArray);
-                sw.stopStopwatch();
-
-                System.out.println("Sorted Array: " + Arrays.toString(bubbleSortArray));
-                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
-                break;
             default:
-                System.out.println("Invalid choice. Please select a valid sorting algorithm.");
+                System.out.println("Invalid input");
         }
+
+        // testing code
+//        switch (Integer.parseInt(choice)){
+//            case 1:
+//                // create rand array
+//                System.out.println("You have selected Quick Sort");
+//                int[] quickSortArray = populateRandArray();
+//                System.out.println("Unsorted Array: " + Arrays.toString(quickSortArray));
+//
+//                // start process with timer
+//                sw.startStopwatch();
+//                quickSort(quickSortArray, 0, quickSortArray.length - 1);
+//                sw.stopStopwatch();
+//
+//                // print results
+//                System.out.println("Sorted Array: " + Arrays.toString(quickSortArray));
+//                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
+//                break;
+//            case 2:
+//                System.out.println("You have selected Merge Sort");
+//                int[] mergeSortArray = populateRandArray();
+//                System.out.println("Unsorted Array: " + Arrays.toString(mergeSortArray));
+//
+//                // start process with timer
+//                sw.startStopwatch();
+//                mergeSort(mergeSortArray);
+//                sw.stopStopwatch();
+//
+//                // print results
+//                System.out.println("Sorted Array: " + Arrays.toString(mergeSortArray));
+//                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
+//                break;
+//            case 3:
+//                System.out.println("You have selected Bubble Sort");
+//                int[] bubbleSortArray= populateRandArray();
+//                System.out.println("Unsorted Array: " + Arrays.toString(bubbleSortArray));
+//
+//                sw.startStopwatch();
+//                bubbleSort(bubbleSortArray);
+//                sw.stopStopwatch();
+//
+//                System.out.println("Sorted Array: " + Arrays.toString(bubbleSortArray));
+//                System.out.println("Time Taken in ms: " + sw.getElapsedTimeMillis());
+//                break;
+//            default:
+//                System.out.println("Invalid choice. Please select a valid sorting algorithm.");
+//        }
     }
 
+    private void processSortingAlgorithms(int[] array, Stopwatch sw){
+        long quickSortET, mergeSortEt, bubbleSortET;
 
+
+        // process
+        int[] quickSortArray = Arrays.copyOf(array, array.length);
+        sw.startStopwatch();
+        quickSort(quickSortArray, 0, quickSortArray.length - 1);
+        sw.stopStopwatch();
+        quickSortET = sw.getElapsedTimeMillis();
+
+        int[] mergeSortArray= Arrays.copyOf(array, array.length);
+        sw.startStopwatch();
+        mergeSort(mergeSortArray);
+        sw.stopStopwatch();
+        mergeSortEt = sw.getElapsedTimeMillis();
+
+        int[] bubbleSortArray= Arrays.copyOf(array, array.length);
+        sw.startStopwatch();
+        bubbleSort(bubbleSortArray);
+        sw.stopStopwatch();
+        bubbleSortET = sw.getElapsedTimeMillis();
+
+
+        // output
+        System.out.printf("%n%-15s | %-10s%n", "Sorting Algorithm", "Sorted output");
+        System.out.println("===================================");
+        System.out.printf("%-17s | %-10s%n", "Quick Sort", Arrays.toString(quickSortArray));
+        System.out.printf("%-17s | %-10s%n", "Merge Sort", Arrays.toString(mergeSortArray));
+        System.out.printf("%-17s | %-10s%n", "Bubble Sort", Arrays.toString(bubbleSortArray));
+
+        System.out.printf("%n%-15s | %-10s%n", "Sorting Algorithm", "Elapsed Time in ms");
+        System.out.println("===================================");
+        System.out.printf("%-17s | %-10d%n", "Quick Sort", quickSortET);
+        System.out.printf("%-17s | %-10d%n", "Merge Sort", mergeSortEt);
+        System.out.printf("%-17s | %-10d%n", "Bubble Sort", bubbleSortET);
+    }
 
 
 
@@ -236,8 +292,7 @@ public class SortingAlgoComparison {
         return 0;
     }
 
-    int[] populateRandArray(){
-        int datasetSize = inputDatasetSize();
+    int[] populateRandArray(int datasetSize){
 
         // populate array
         Random rand = new Random();
