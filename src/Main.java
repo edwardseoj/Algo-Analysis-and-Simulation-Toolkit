@@ -1,3 +1,5 @@
+import kruskalprim.KruskalAndPrim;
+
 import java.util.Scanner;
 
 public class Main{
