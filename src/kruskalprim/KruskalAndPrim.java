@@ -1,54 +1,57 @@
 package kruskalprim;
 
 import utility.ClearScreen;
-
 import java.util.*;
 
 public class KruskalAndPrim {
-    /*
-    * Input
-    *   - number of vertices
-    *   - weighted edges
-    *       - valid vertex selection
-    *       - auto sort (alphabetical or numerical)
-    * Kruskal process
-    * Prim process
-    * output
-    * */
 
     private int inputTotalVertices(Scanner sc){
         int totalVertices = 0;
 
-        System.out.print("Enter number of vertices: "); // assume that vertices are autocompleted in order
+        System.out.print("Enter number of vertices: ");
         try{
             totalVertices = sc.nextInt();
-        }catch (NumberFormatException e){
-            System.out.println("Invalid input: " + e.getMessage());
+        }catch (Exception e){
+            System.out.println("Invalid input.");
         }
 
         return totalVertices;
     }
 
     private int inputVertex(Scanner sc, int vertexNum, int totalVertices){
-        int vertex = 0;
-        boolean repeatVertex = true;
+        int vertex;
 
-        while(repeatVertex){
+        while(true){
             System.out.print("\nEnter vertex [" + vertexNum + "]: ");
             vertex = sc.nextInt();
 
             if(vertex < 1 || vertex > totalVertices){
                 System.out.println("Vertex out of bounds. Enter valid value");
-                continue;
+            } else {
+                return vertex;
             }
-            repeatVertex = false;
         }
-        return vertex;
     }
 
-    private boolean checkEdgeExist(int vertex1, int vertex2, List<Edge> temp){
+    private int inputStartingVertex(Scanner sc, int totalVertices){
+        int start;
+
+        while(true){
+            System.out.print("Enter starting vertex for Prim's: ");
+            start = sc.nextInt();
+
+            if(start < 1 || start > totalVertices){
+                System.out.println("Invalid vertex. Try again.");
+            } else {
+                return start - 1; // 0-based
+            }
+        }
+    }
+
+    private boolean checkEdgeExist(int v1, int v2, List<Edge> temp){
         for(Edge e : temp){
-            if((e.src == vertex1-1 && e.dest == vertex2-1) || (e.src == vertex2-1 && e.dest == vertex1-1)){
+            if((e.src == v1-1 && e.dest == v2-1) ||
+                    (e.src == v2-1 && e.dest == v1-1)){
                 ClearScreen.clearScreen();
                 System.out.println("This edge already exists");
                 return true;
@@ -57,47 +60,33 @@ public class KruskalAndPrim {
         return false;
     }
 
-
     private List<Edge> createEdges(Scanner sc, int totalVertices){
         List<Edge> edges = new ArrayList<>();
-        int vertex1 = 0, vertex2 = 0;
         boolean repeatInput = false;
 
-        // start of user input
         System.out.println("Create edges");
         System.out.println("=====================");
 
         do{
             System.out.print("Valid Vertices: ");
-            for(int i = 1; i < totalVertices + 1; i++){
-                if(i != totalVertices)
-                    System.out.print(i + ", ");
-                else
-                    System.out.print(i);
+            for(int i = 1; i <= totalVertices; i++){
+                System.out.print(i + (i < totalVertices ? ", " : "\n"));
             }
 
+            int v1 = inputVertex(sc, 1, totalVertices);
+            int v2 = inputVertex(sc, 2, totalVertices);
 
-            // get vertices and edge weight
-            vertex1 = inputVertex(sc, 1, totalVertices);
-            vertex2 = inputVertex(sc,2, totalVertices);
             System.out.print("Enter edge weight: ");
-            int edgeWeight = sc.nextInt();
+            int weight = sc.nextInt();
 
-
-            // check if edge exist
-            if(checkEdgeExist(vertex1, vertex2, edges)){
+            if(checkEdgeExist(v1, v2, edges)){
                 continue;
             }
 
-            // add edge
-            edges.add(new Edge(vertex1-1, vertex2-1, edgeWeight));
+            edges.add(new Edge(v1-1, v2-1, weight));
 
-            // repeat prompt
-            System.out.print("Continue?: ");
-            if(sc.next().equalsIgnoreCase("Y"))
-                repeatInput = true;
-            else
-                repeatInput = false;
+            System.out.print("Continue? (Y/N): ");
+            repeatInput = sc.next().equalsIgnoreCase("Y");
 
             ClearScreen.clearScreen();
         } while(repeatInput);
@@ -118,10 +107,13 @@ public class KruskalAndPrim {
 
         Graph g = new Graph(totalVertices, edges.size());
         g.edges = edges.toArray(new Edge[0]);
+
+        int startVertex = inputStartingVertex(sc, totalVertices);
+
+        ClearScreen.clearScreen();
+
         g.kruskalMST();
+        System.out.println();
+        g.primMST(startVertex);
     }
-
-
-
-
 }

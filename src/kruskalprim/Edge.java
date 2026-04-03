@@ -9,9 +9,8 @@ class Edge implements Comparable<Edge> {
         this.weight = weight;
     }
 
-    // Compare two edges based on their weight
     @Override
-    public int compareTo(Edge compareEdge) {
-        return this.weight - compareEdge.weight;
+    public int compareTo(Edge other) {
+        return this.weight - other.weight;
     }
 }
