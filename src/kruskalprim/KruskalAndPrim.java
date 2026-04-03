@@ -118,12 +118,7 @@ public class KruskalAndPrim {
 
         Graph g = new Graph(totalVertices, edges.size());
         g.edges = edges.toArray(new Edge[0]);
-        for(Edge e : edges){
-            g.adjMatrix[e.src][e.dest] = e.weight;
-            g.adjMatrix[e.dest][e.src] = e.weight;
-        }
         g.kruskalMST();
-        g.primMST();
     }
 
 
