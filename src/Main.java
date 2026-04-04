@@ -1,4 +1,5 @@
 import kruskalprim.KruskalAndPrim;
+import recursiveFuncitons.InputRecursiveChoice;
 
 import java.util.Scanner;
 
@@ -26,6 +27,8 @@ public class Main{
                 break;
             case 3:
                 System.out.println("You have selected Simulation of Recursive Functions.");
+                InputRecursiveChoice rc = new InputRecursiveChoice();
+                rc.inputRecursiveFunctionChoice(sc);
                 break;
             default:
                 System.out.println("Invalid choice. Please select a valid option.");
