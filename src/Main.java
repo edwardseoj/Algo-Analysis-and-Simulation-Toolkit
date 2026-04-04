@@ -1,5 +1,6 @@
 import kruskalprim.KruskalAndPrim;
 import recursivefunctions.InputRecursiveChoice;
+import sortingalgo.SortingAlgoComparison;
 
 import java.util.Scanner;
 

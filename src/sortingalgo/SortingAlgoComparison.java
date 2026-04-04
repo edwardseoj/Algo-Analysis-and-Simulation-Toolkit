@@ -1,3 +1,5 @@
+package sortingalgo;
+
 import utility.InputValidation;
 import utility.Stopwatch;
 
