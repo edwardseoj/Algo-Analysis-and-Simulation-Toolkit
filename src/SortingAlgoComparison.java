@@ -9,7 +9,7 @@ public class SortingAlgoComparison {
     Scanner sc = new Scanner(System.in);
     Stopwatch sw = new Stopwatch();
 
-    void selectSortingAlgo (){
+    public void selectSortingAlgo (){
         String choice = null;
         boolean isValid = false;
 
