@@ -1,5 +1,5 @@
 import kruskalprim.KruskalAndPrim;
-import recursiveFuncitons.InputRecursiveChoice;
+import recursivefunctions.InputRecursiveChoice;
 
 import java.util.Scanner;
 

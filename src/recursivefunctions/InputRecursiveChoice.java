@@ -1,4 +1,4 @@
-package recursiveFuncitons;
+package recursivefunctions;
 
 import java.util.Scanner;
 

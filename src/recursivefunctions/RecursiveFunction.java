@@ -1,4 +1,4 @@
-package recursiveFuncitons;
+package recursivefunctions;
 
 public class RecursiveFunction {
 
